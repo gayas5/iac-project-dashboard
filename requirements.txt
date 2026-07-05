@@ -1,0 +1,5 @@
+# DDMS runtime is dependency-light and uses the Python standard library for web, auth, SQLite, CSV, and XLSX
+# (Excel export is a hand-rolled stdlib-only writer — no dependency required, always works).
+# Optional: reportlab enables PDF report exports only. If it isn't installed, PDF export returns a clear
+# 501 error and CSV/XLSX export are unaffected.
+reportlab>=4.0

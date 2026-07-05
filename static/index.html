@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DDMS - Design Department Digitisation Portal</title>
+    <meta name="description" content="Enterprise design department digitisation portal for dashboard, FHMS, resources, timesheets, knowledge, issues, reports, admin, plugins, and AI services.">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="app" class="app-root">
+      <section class="landing" id="landing">
+        <header class="landing-nav">
+          <div class="brand-lockup">
+            <img id="landing-logo" alt="IAC Group Logo" class="brand-logo">
+            <span class="brand-divider"></span>
+            <span class="brand-title">DDMS Platform</span>
+          </div>
+          <nav class="landing-links" aria-label="Landing navigation">
+            <a href="#technology">Technology</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#capabilities">Capabilities</a>
+            <button class="btn btn-ghost" id="open-login-top">Login</button>
+          </nav>
+        </header>
+
+        <section class="hero">
+          <div class="hero-overlay"></div>
+          <div class="hero-copy">
+            <p class="system-label">Design Department Digitisation Portal</p>
+            <h1>Engineering intelligence for design operations, FHMS, resources, and knowledge.</h1>
+            <p>
+              A secure enterprise portal inspired by IAC's global automotive interiors language:
+              precise execution, sustainable innovation, and connected design delivery.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="open-login-hero">Enter portal</button>
+              <a class="btn btn-secondary" href="#capabilities">Explore modules</a>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Platform highlights">
+            <div>
+              <span>FHMS health</span>
+              <strong>4 programs</strong>
+            </div>
+            <div>
+              <span>Design KPI cockpit</span>
+              <strong>16 statuses</strong>
+            </div>
+            <div>
+              <span>Reports & exports</span>
+              <strong>CSV / PDF</strong>
+            </div>
+          </div>
+        </section>
+
+        <main>
+          <section class="site-band" id="technology">
+            <div class="section-copy">
+              <p class="system-label">Technology</p>
+              <h2>Digitised design delivery connected to standards, automation, and AI.</h2>
+              <p>
+                The platform links PLM, automation, CAD standards, lessons learnt, and AI assistants
+                into a controlled workflow where every requirement can be traced and validated.
+              </p>
+            </div>
+            <div class="image-grid">
+              <article>
+                <img id="tech-image" alt="IAC sustainable technology reference">
+                <h3>Sustainable innovation</h3>
+                <p>Knowledge and status workflows keep design checks visible across program gates.</p>
+              </article>
+              <article>
+                <img id="solutions-image" alt="IAC interior solutions reference">
+                <h3>Precision execution</h3>
+                <p>FHMS connects award hours, utilization, NVA, and delayed program control.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="solutions-band" id="solutions">
+            <div class="section-copy">
+              <p class="system-label">Solutions</p>
+              <h2>Automotive interior program coverage from EV systems to cockpit releases.</h2>
+            </div>
+            <div class="solution-strip">
+              <article><img id="ev-image" alt="EV Systems"><span>EV Systems</span></article>
+              <article><img id="door-image" alt="Door Trim Systems"><span>Door Trim</span></article>
+              <article><img id="console-image" alt="Console Systems"><span>Console</span></article>
+              <article><img id="cockpit-image" alt="Instrument Panels and Cockpit Systems"><span>Cockpit</span></article>
+              <article><img id="overhead-image" alt="Overhead Systems"><span>Overhead</span></article>
+            </div>
+          </section>
+
+          <section class="capability-band" id="capabilities">
+            <div class="section-copy">
+              <p class="system-label">Platform modules</p>
+              <h2>A complete operating layer for the design department.</h2>
+            </div>
+            <div class="capability-grid">
+              <article><h3>Authentication & RBAC</h3><p>Login, logout, forgot password, change password, token sessions, roles, permissions, audit logs.</p></article>
+              <article><h3>Design Dashboard</h3><p>PLM, automation, digitisation, patent, POR, OPS, AI, 4DX, GPTW, PO, MRF, NVA and CSI status.</p></article>
+              <article><h3>Program Management / FHMS</h3><p>OEM, commodity, milestone, award hours, utilized hours, billable/NVA and delayed reports.</p></article>
+              <article><h3>Resource Management</h3><p>Headcount, shifts, competency, KRA, licenses, software, hardware, seating and availability.</p></article>
+              <article><h3>Timesheet Tracking</h3><p>Daily task, NVA, leaves, trainings, meetings, plant support, lead approval and head review.</p></article>
+              <article><h3>Knowledge Bank</h3><p>Guidelines, standards, best practices, mistakes to avoid, training material, CAD standards and videos.</p></article>
+              <article><h3>Issue Tracker</h3><p>Critical points, design review schedule, owners, priority, status, comments, attachments and escalation.</p></article>
+              <article><h3>Plugin Ecosystem</h3><p>SSO, CAD, PLM, AI, Teams, SharePoint, Jira, Power BI, workflow engines and Amplitude-ready telemetry.</p></article>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <section class="portal hidden" id="portal" aria-label="DDMS portal">
+        <aside class="sidebar">
+          <div class="sidebar-brand">
+            <img id="portal-logo" alt="IAC Group Logo">
+            <span>DDMS</span>
+          </div>
+          <nav id="side-nav" class="side-nav" aria-label="Portal navigation"></nav>
+        </aside>
+
+        <div class="workspace">
+          <header class="topbar">
+            <div>
+              <p class="breadcrumb" id="breadcrumb">DDMS / Design Dashboard</p>
+              <h1 id="view-title">Design Dashboard</h1>
+            </div>
+            <div class="topbar-actions">
+              <label class="search-box">
+                <span>Search</span>
+                <input id="global-search" type="search" placeholder="Program, owner, issue, document">
+              </label>
+              <button class="icon-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">Theme</button>
+              <div class="profile-chip" id="profile-chip">Guest</div>
+              <button class="btn btn-danger" id="logout-btn">Logout</button>
+            </div>
+          </header>
+
+          <main class="content" id="content"></main>
+        </div>
+      </section>
+
+      <dialog class="login-dialog" id="login-dialog">
+        <form method="dialog" class="login-card" id="login-form">
+          <button class="dialog-close" value="cancel" aria-label="Close">x</button>
+          <img id="login-logo" alt="IAC Group Logo" class="login-logo">
+          <h2>Sign in to DDMS</h2>
+          <p>Use a seeded account for the local enterprise scaffold.</p>
+          <label>Email<input type="email" id="email" value="admin@iac.local" autocomplete="username" required></label>
+          <label>Password<input type="password" id="password" value="admin123" autocomplete="current-password" required></label>
+          <div class="login-actions">
+            <button class="btn btn-primary" type="submit">Login</button>
+            <button class="btn btn-secondary" type="button" id="forgot-password">Forgot password</button>
+          </div>
+          <div class="demo-logins">
+            <strong>Demo:</strong>
+            admin@iac.local/admin123, head@iac.local/head123, lead@iac.local/lead123,
+            designer@iac.local/designer123
+          </div>
+          <p class="form-message" id="login-message" role="status"></p>
+        </form>
+      </dialog>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
