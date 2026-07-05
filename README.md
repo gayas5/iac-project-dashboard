@@ -1,89 +1,469 @@
-# IAC Design Department Digitisation Platform
+# Deployment Guide
 
-Enterprise portal scaffold for the Design Dashboard, Program Management / FHMS, Resource Management, Timesheet Tracking, Knowledge Bank, Issue Tracking, Reports, Admin Control, plugin integrations, and loopback engineering.
+This project supports multiple deployment methods depending on your requirements.
 
-The platform is inspired by the public IAC Group site and the requirement deck `IAC_DIGITISATION_REQUIREMENT_29JUN26.pptx`. It is intentionally dependency-light so the first version can run locally without npm or pip installation.
+- Local Deployment (Windows)
+- Docker Deployment
+- Local Network Deployment
+- Public Internet Deployment using Cloudflare Tunnel
 
-## Quick Start
+---
 
-```powershell
-cd "\\INBANDC01\DFSCommon$\04_PROJECT\EDA_UDT\IAC Project Dashboard"
+# Option 1: Local Deployment (Windows)
+
+## Step 1: Clone the Repository
+
+```cmd
+git clone https://github.com/gayas5/iac-project-dashboard.git
+cd iac-project-dashboard
+```
+
+## Step 2: Install Dependencies
+
+```cmd
+pip install -r requirements.txt
+```
+
+## Step 3: Start the Server
+
+```cmd
 python server.py
 ```
 
-Open `http://127.0.0.1:8765`.
+Expected Output
 
-Seeded accounts:
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | admin@iac.local | admin123 |
-| Head | head@iac.local | head123 |
-| Lead | lead@iac.local | lead123 |
-| Designer | designer@iac.local | designer123 |
-| HR | hr@iac.local | hr123 |
-| Viewer | viewer@iac.local | viewer123 |
-
-25 designers are seeded in total (headcount required for resource/utilization analytics). Besides `designer@iac.local` above, every other seeded designer account (Ravi Kumar, Meera Shah, Priya Nair, ... see `seed_data.py` `DESIGNER_NAMES`) logs in with email `firstname.lastname@iac.local` and the shared demo password **`Designer@123`**.
-
-## What Is Included
-
-- IAC-style landing website with Technology, Solutions, sustainability/innovation, contact/footer-inspired structure, and official public IAC image references.
-- Token-based authentication, password change/reset workflow stub, logout, session expiry, roles, permissions, and audit logging (including failed-login tracking).
-- Admin panel for users and masters, plus Admin-only delete across every module.
-- Power BI-style analytics on all 8 core modules: KPI cards, charts (SVG line/donut/bar, no external charting library), target-vs-actual, WIP/completed/pending/delayed status, date-range and dimension filters, and a rule-based insights/alerts engine, built entirely from the existing IAC visual theme (see `docs/issue_log.md` for the gap analysis and `docs/formula_documentation.md` for every formula).
-- Design dashboard with the original 16 PPT KPI tiles (now database-backed and editable, not hardcoded) plus 13 new formula-driven executive KPIs.
-- FHMS program management with milestone-driven Program Progress %, award/utilized/remaining hours, billable/non-billable, plant support, outsourced hours, NVA, timelines, and delayed report exports.
-- Resource management for headcount, shifts, competency, KRA, contract house rates, plus dedicated software license, hardware asset, and seating inventories with utilization/occupancy/expiry analytics.
-- Design status tracking for all PPT status lines across weekly, monthly, quarterly, and yearly cadences, with Design Maturity %.
-- Issue tracker with aging report and automatic escalation (Critical open more than 2 days, High open more than 5 days, past due date).
-- Timesheet tracking with PPT dropdowns, NVA, leave, meetings, trainings, plant support, lead approval, head review, Efficiency %, and Timesheet Compliance %.
-- Knowledge bank with an approval workflow (Pending Review / Approved / Rejected), view tracking, and Knowledge Completion %.
-- CSV, Excel (.xlsx, stdlib-only, always works), and PDF (optional `reportlab`) report exports.
-- Realistic demo dataset: 25 designers, 5 OEMs, 10 programs, 8 commodities, 100 timesheets, 50 design status records, 40 issues, 30 knowledge docs, 20 software licenses, 30 hardware assets, seating, contract-house vendors, milestones, KPI targets, and months of audit/login history (`seed_data.py`, fixed random seed).
-- Plugin-ready architecture for SSO, CAD, PLM, AI services, Teams/Slack, file storage, Jira/Azure DevOps, BI, databases, workflow engines, and Amplitude telemetry.
-
-## Project Layout
-
-```text
-server.py                 # Dependency-light backend, SQLite schema, migration, routing, auth, CSV/XLSX/PDF exports
-analytics.py               # Pure-function formulas, filters, escalation rules, insights, per-dashboard composition
-seed_data.py                # Customer-demo-ready seed data generator (fixed random seed)
-static/index.html         # Landing page, login dialog, portal shell
-static/styles.css         # IAC-inspired enterprise design system (unchanged theme; analytics UI reuses existing tokens)
-static/app.js             # Client-side app logic, chart primitives, modules, forms, filters, exports, approvals
-docs/issue_log.md         # Gap analysis / issue log (loopback engineering record)
-docs/formula_documentation.md
-docs/customer_demo_script.md
-docs/architecture.md      # Enterprise architecture
-docs/requirements_traceability.md
-docs/api.md
-docs/database_schema.md
-docs/deployment.md
-docs/qa_checklist.md
-docs/roadmap.md
-tests/smoke_test.py       # Hermetic smoke test for auth, analytics, RBAC, exports, delete permissions
+```
+DDMS listening on http://127.0.0.1:8765
 ```
 
-## Configuration
+## Step 4: Open the Website
 
-| Environment Variable | Default | Purpose |
-| --- | --- | --- |
-| `DDMS_HOST` | `127.0.0.1` | Bind address |
-| `DDMS_PORT` | `8765` | HTTP port |
-| `DDMS_SECRET` | development value | Token signing secret. Change for every non-local deployment. |
-| `DDMS_DATA_DIR` | `<project>/data` | Where the SQLite database lives. Useful for running an isolated instance (e.g. tests) without touching the shared dev database. |
-
-## Schema Migration
-
-`server.py` tracks a schema version. If the on-disk database doesn't match, it is renamed to `data/iac_platform.db.bak-<timestamp>` (never deleted) and a fresh database is created and reseeded automatically on next startup, no manual migration step needed. See `docs/database_schema.md`.
-
-## Validation
-
-Run:
-
-```powershell
-python tests\smoke_test.py
+```
+http://localhost:8765
 ```
 
-The smoke test runs against an isolated temporary data directory (via `DDMS_DATA_DIR`) so it never conflicts with a running dev server. It starts the server, logs in, verifies every analytics endpoint, the auto-escalation demo rows, filter behavior, CSV/XLSX/PDF exports, Admin-only delete RBAC, failed-login auditing, and the design-status/knowledge-review workflows.
+---
+
+# Option 2: Local Network Deployment (Same Wi-Fi/LAN)
+
+This allows other devices connected to the same network to access the application.
+
+## Step 1: Configure the Server
+
+Open **server.py**
+
+Find
+
+```python
+HOST = "127.0.0.1"
+PORT = 8765
+```
+
+Replace with
+
+```python
+HOST = "0.0.0.0"
+PORT = 8765
+```
+
+Save the file.
+
+---
+
+## Step 2: Start the Server
+
+```cmd
+python server.py
+```
+
+---
+
+## Step 3: Allow Windows Firewall
+
+Run Command Prompt as Administrator.
+
+```cmd
+netsh advfirewall firewall add rule name="IAC Dashboard" dir=in action=allow protocol=TCP localport=8765
+```
+
+---
+
+## Step 4: Find Your Local IP
+
+```cmd
+ipconfig
+```
+
+Example
+
+```
+IPv4 Address : 10.201.2.39
+```
+
+---
+
+## Step 5: Open from Another Device
+
+```
+http://10.201.2.39:8765
+```
+
+---
+
+# Option 3: Docker Deployment
+
+## Step 1: Build Docker Image
+
+```cmd
+docker build -t iac-dashboard .
+```
+
+---
+
+## Step 2: Verify Image
+
+```cmd
+docker images
+```
+
+---
+
+## Step 3: Run Docker Container
+
+```cmd
+docker run -d ^
+--name iac-dashboard ^
+-p 8765:8765 ^
+iac-dashboard
+```
+
+---
+
+## Step 4: Verify Container
+
+```cmd
+docker ps
+```
+
+---
+
+## Step 5: View Logs
+
+```cmd
+docker logs iac-dashboard
+```
+
+---
+
+## Step 6: Access Application
+
+```
+http://localhost:8765
+```
+
+---
+
+# Docker Management Commands
+
+Start
+
+```cmd
+docker start iac-dashboard
+```
+
+Stop
+
+```cmd
+docker stop iac-dashboard
+```
+
+Restart
+
+```cmd
+docker restart iac-dashboard
+```
+
+Delete Container
+
+```cmd
+docker rm -f iac-dashboard
+```
+
+Delete Image
+
+```cmd
+docker rmi iac-dashboard
+```
+
+---
+
+# Option 4: Public Deployment (Cloudflare Tunnel)
+
+This method allows anyone on the Internet to access the application without AWS, Azure, GCP, or router port forwarding.
+
+## Step 1: Download Cloudflared
+
+Download the Windows executable from:
+
+https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+
+Extract
+
+```
+cloudflared.exe
+```
+
+Move it to
+
+```
+C:\cloudflared
+```
+
+---
+
+## Step 2: Start the Application
+
+```cmd
+cd "C:\Users\USER\Downloads\IAC Project Dashboard"
+
+python server.py
+```
+
+Keep this terminal running.
+
+---
+
+## Step 3: Start Cloudflare Tunnel
+
+Open another Command Prompt.
+
+```cmd
+cd C:\cloudflared
+```
+
+Run
+
+```cmd
+cloudflared tunnel --url http://localhost:8765
+```
+
+---
+
+## Step 4: Cloudflare Generates a Public URL
+
+Example
+
+```
+https://xxxxxxxx.trycloudflare.com
+```
+
+Anyone can access your website using this URL.
+
+---
+
+# Deployment Architecture
+
+## Local Deployment
+
+```
+Browser
+    │
+    ▼
+localhost:8765
+    │
+Python Server
+```
+
+---
+
+## Local Network Deployment
+
+```
+Laptop
+     │
+Wi-Fi Router
+     │
+Other Devices
+```
+
+Access
+
+```
+http://<LOCAL_IP>:8765
+```
+
+Example
+
+```
+http://10.201.2.39:8765
+```
+
+---
+
+## Docker Deployment
+
+```
+Browser
+     │
+localhost:8765
+     │
+Docker Container
+     │
+Python Server
+```
+
+---
+
+## Public Deployment
+
+```
+Internet Users
+        │
+        ▼
+Cloudflare Tunnel
+        │
+localhost:8765
+        │
+Python Server
+```
+
+---
+
+# Useful Commands
+
+Check Python
+
+```cmd
+python --version
+```
+
+Check Pip
+
+```cmd
+pip --version
+```
+
+Check Git
+
+```cmd
+git --version
+```
+
+Check Docker
+
+```cmd
+docker --version
+```
+
+Check Docker Engine
+
+```cmd
+docker info
+```
+
+Build Docker
+
+```cmd
+docker build -t iac-dashboard .
+```
+
+Run Docker
+
+```cmd
+docker run -d --name iac-dashboard -p 8765:8765 iac-dashboard
+```
+
+Running Containers
+
+```cmd
+docker ps
+```
+
+View Logs
+
+```cmd
+docker logs iac-dashboard
+```
+
+Find Local IP
+
+```cmd
+ipconfig
+```
+
+Check Listening Port
+
+```cmd
+netstat -ano | findstr 8765
+```
+
+Run Application
+
+```cmd
+python server.py
+```
+
+Start Tunnel
+
+```cmd
+cloudflared tunnel --url http://localhost:8765
+```
+
+---
+
+# Troubleshooting
+
+## `requirements.txt` not found
+
+Move into the correct project directory.
+
+```cmd
+cd iac-project-dashboard
+```
+
+---
+
+## Port Already in Use
+
+```cmd
+netstat -ano | findstr 8765
+```
+
+Stop the process.
+
+```cmd
+taskkill /PID <PID> /F
+```
+
+---
+
+## Docker Not Running
+
+Start Docker Desktop.
+
+Verify
+
+```cmd
+docker info
+```
+
+---
+
+## Cloudflare Tunnel Not Working
+
+Verify:
+
+- The Python server is running.
+- Docker container (if used) is running.
+- Cloudflared is running.
+- The terminal running `cloudflared` remains open.
+
+---
+
+# Production Notes
+
+- Keep the server or Docker container running continuously.
+- For production use, consider a **named Cloudflare Tunnel** instead of a quick tunnel.
+- Regularly update dependencies and Docker images.
+- Back up the SQLite database (`data/` directory) before upgrades.
+- Monitor application logs and system resources.
